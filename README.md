@@ -1,50 +1,101 @@
-# Welcome to your Expo app 👋
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+# FieldReportX — Redux Toolkit Prototype
+### CSE5007 Mobile Application Development
+### Assessment 3 — Akhila Murari (22104705)
 
-## Get started
+---
 
-1. Install dependencies
+## What This Project Does
 
-   ```bash
-   npm install
-   ```
+This is a proof-of-concept prototype demonstrating Redux Toolkit 
+state management in a React Native Expo application built for 
+FieldReportX — a mobile field reporting application.
 
-2. Start the app
+---
 
-   ```bash
-   npx expo start
-   ```
+## Feature Implemented
 
-In the output, you'll find options to open the app in a
+**Redux Toolkit — Predictable State Management**
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+Redux Toolkit manages the entire field report form state including:
+- Report Title
+- Location
+- Notes
+- Submission Status (Draft / Submitted)
+- Submitted Reports History
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+---
 
-## Get a fresh project
+## Why Redux Toolkit
 
-When you're ready, run:
+- Not covered in any class lab sessions
+- Directly relevant to FieldReportX project
+- Solves real problem of managing form data across screens
+- Production ready and officially recommended by Redux team
 
-```bash
-npm run reset-project
+---
+
+## How To Run
+
+### Step 1 — Install dependencies
+npm install
+
+### Step 2 — Start the app
+npx expo start
+
+### Step 3 — Open on iPhone
+Scan QR code with Expo Go app
+
+---
+
+## Project Structure
+
+```
+fieldreportx-redux/
+├── app/
+│   └── index.tsx          — Main screen UI and form logic
+├── store/
+│   ├── store.ts           — Redux store configuration
+│   └── reportSlice.ts     — Report state and actions
+├── README.md              — This file
+├── package.json           — Dependencies
+└── app.json               — Expo configuration
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+---
 
-## Learn more
+## How The App Works
 
-To learn more about developing your project with Expo, look at the following resources:
+1. User fills in Report Title, Location, and Notes
+2. Live Redux State Preview updates in real time
+3. User taps Submit Report
+4. Redux saves report to submitted reports history
+5. Form resets to empty draft state
+6. Submitted reports appear as green cards below
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+---
 
-## Join the community
+## Libraries Used
 
-Join our community of developers creating universal apps.
+| Library | Version | Purpose |
+|---|---|---|
+| @reduxjs/toolkit | 2.2.1 | State management |
+| react-redux | 9.1.0 | Connect Redux to React Native |
+| expo | 52.0.0 | React Native framework |
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+---
+
+## References
+
+- Redux Toolkit Documentation: https://redux-toolkit.js.org
+- React Redux Documentation: https://react-redux.js.org
+- Expo Documentation: https://docs.expo.dev
+- React Native Documentation: https://reactnative.dev
+
+---
+
+## Notes
+
+- Prototype runs on iOS via Expo Go
+- Tested on iPhone with iOS 16
+- State is memory only — clears when app closes
